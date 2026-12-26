@@ -263,9 +263,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "center",
-              "dx": 0,
-              "dy": 14
+              "align": "right",
+              "dx": -4,
+              "dy": -8
             },
             "encoding": {
               "x": {
@@ -467,7 +467,7 @@
                 "as": "v"
               },
               {
-                "calculate": "'Loss of $36bn, end of 2008'",
+                "calculate": "'-$36bn'",
                 "as": "lab"
               }
             ],
@@ -476,9 +476,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "center",
-              "dx": 0,
-              "dy": 14
+              "align": "right",
+              "dx": -6,
+              "dy": -8
             },
             "encoding": {
               "x": {
