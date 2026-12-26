@@ -1,4 +1,4 @@
-US banks were sitting on $486 billion of paper losses on their bonds at the end of September 2026, up from $327 billion in June. The FDIC says the main reason is that interest rates rose. This dataset has the profits, paper losses, loans and deposits of all US banks insured by the FDIC, every quarter since 1984.
+US banks were sitting on $486 billion of paper losses on their bonds at the end of September 2026, up from $327 billion in June. The FDIC says the main reason is that interest rates rose. This dataset has the profits, paper losses, loans and deposits of all US banks insured by the FDIC, every quarter since 1984 (paper losses since 2012).
 
 ## What stands out
 
