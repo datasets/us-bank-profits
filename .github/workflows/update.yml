@@ -10,7 +10,7 @@ name: update
 on:
   schedule:
     - cron: "17 14 20-31 2,5,8,11 *"   # 20th to the end of February, May, August and November, 14:17 UTC; the FDIC publishes about 50 to 60 days after each quarter ends
-    - cron: "17 14 1-18 3,6,9,12 *"   # and 1st to 18th of the month after, in case a release is late
+    - cron: "17 14 1-28 3,6,9,12 *"   # and 1st to 28th of the month after, in case a release is late
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           pip install -q openpyxl==3.1.5
           python3 scripts/build.py
-          python3 scripts/guard.py data/quarterly.csv quarter quarter 260 60,unrealized_gains_busd=250,unrealized_gains_for_sale_busd=150,unrealized_gains_held_busd=150,assets_busd=900,loans_busd=400,deposits_busd=500,insured_deposits_busd=300,securities_busd=300,banks=20 0.05 400
+          python3 scripts/guard.py data/quarterly.csv quarter quarter 260 5,unrealized_gains_busd=20,unrealized_gains_for_sale_busd=20,unrealized_gains_held_busd=20,banks_losing_money=20,capital_busd=60,assets_busd=900,loans_busd=400,deposits_busd=500,insured_deposits_busd=300,securities_busd=300,banks=20 0.05 400
       - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push
         run: |

@@ -14,7 +14,7 @@ SITE = 'https://www.fdic.gov'
 RAW = ROOT / 'archive' / 'qbp-rows.csv.gz'
 I, B = 'Quarterly Income', 'Balance Sheet'
 HTM, AFS = 'Held to maturity on non-equity securities unrealized gain/loss', 'Available for sale on non-equity securities unrealized gain/loss'
-# column: (sheet, row name, times the name occurs before it, may be blank)
+# column: (sheet, row name, may be blank at the start)
 COLS = {'banks': (I, 'Number of institutions reporting', False), 'net_income_busd': (I, 'Net income (loss) attributable to bank', False), 'net_interest_income_busd': (I, 'Net interest income', False),
         'loss_provisions_busd': (I, 'Provision for loan and lease losses', False), 'charge_offs_busd': (I, 'Net charge-offs', False), 'banks_losing_money': (I, 'Number of unprofitable institutions', False),
         'unrealized_gains_busd': (B, 'Total unrealized gain/loss on non-equity securities', True), 'unrealized_gains_for_sale_busd': (B, AFS, True), 'unrealized_gains_held_busd': (B, HTM, True),
@@ -32,7 +32,7 @@ if live:
     page = fetch(SITE + '/quarterly-banking-profile').decode('utf-8', 'replace')
     found = {(int(m[2]), int(re.sub(r'\D', '', m[1]))): m[0] for m in re.finditer(r'/quarterly-banking-profile/quarterly-banking-profile-(q\d|\dq)-(20\d\d)', page)}; assert found, 'no quarter listed on the FDIC page'
     want = max(found); time.sleep(1); page = fetch(SITE + found[want]).decode('utf-8', 'replace')
-    link = set(re.findall(r'href="([^"]*time-series-spreadsheets[^"]*\.xlsx)"', page)); assert len(link) == 1, ('spreadsheet link not found', found[want], link)
+    link = set(re.findall(r'href="([^"]*time-?series-spreadsheets?[^"]*\.xlsx)"', page)); assert len(link) == 1, ('spreadsheet link not found', found[want], link)
     link = link.pop(); time.sleep(1); book = openpyxl.load_workbook(io.BytesIO(fetch(link if link.startswith('http') else SITE + link)), read_only=True, data_only=True)
     t = io.StringIO(); w = csv.writer(t, lineterminator='\n'); w.writerow(['sheet', 'row', 'quarter', 'value'])
     for sheet in (I, B):
@@ -57,7 +57,8 @@ for q in quarters:
     for c, (s, label, may) in COLS.items():
         v = V[s, label, q]
         if v in ('N/A', ''): assert may and c not in started, ('blank', c, q); r[c] = ''; continue
-        if c.startswith('unrealized') and q < '2012Q1': r[c] = ''; continue   # until 2011 the spreadsheet mixes two groups of banks here and disagrees with the FDIC's own chart (see archive/PROVENANCE.md)
+        if c.startswith('unrealized') and q < '2012Q1': r[c] = ''; continue   # until 2011 the spreadsheet disagrees with the FDIC's own chart (see archive/PROVENANCE.md)
+        if c == 'insured_deposits_busd' and q == '1984Q1': r[c] = ''; continue   # $681 billion, then $1,982 billion a quarter later: looks incomplete, and the FDIC gives no insured share for it
         started.add(c); v = float(v); r[c] = str(int(v)) if c.startswith('banks') else f'{v / 1000:.3f}'   # billions of dollars
     x = lambda c: float(r[c] or 0)
     if r['unrealized_gains_busd']: assert abs(x('unrealized_gains_busd') - x('unrealized_gains_for_sale_busd') - x('unrealized_gains_held_busd')) < .01, ('paper losses do not add up', r)

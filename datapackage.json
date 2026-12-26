@@ -120,12 +120,12 @@
           {
             "name": "deposits_busd",
             "type": "number",
-            "description": "Deposits, billion US dollars."
+            "description": "Deposits, including those in offices abroad, billion US dollars."
           },
           {
             "name": "insured_deposits_busd",
             "type": "number",
-            "description": "Deposits covered by FDIC insurance, estimated, billion US dollars."
+            "description": "Deposits covered by FDIC insurance, estimated, billion US dollars. From the second quarter of 1984."
           },
           {
             "name": "capital_busd",
